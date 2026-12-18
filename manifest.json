@@ -1,0 +1,17 @@
+{
+  "name": "GLUTE LAB \u2014 Train Track Grow",
+  "short_name": "GLUTE LAB",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fffafd",
+  "theme_color": "#fff4f8",
+  "description": "A free fitness tracker and workout library.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

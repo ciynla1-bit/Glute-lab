@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff4f8">
+<meta name="description" content="GLUTE LAB — your free space to train, track and grow.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>GLUTE LAB | Train. Track. Grow.</title>
+<style>
+:root{--pink:#d95d8c;--deep:#8e3e62;--pale:#fff4f8;--blush:#f8dce7;--rose:#edb7cc;--ink:#392b32;--muted:#8b737e;--white:#fff;--line:#f0dce5;--green:#628c75;--shadow:0 10px 30px rgba(145,69,101,.09)}
+*{box-sizing:border-box}body{margin:0;background:#fffafd;color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:92px}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{max-width:760px;margin:auto;min-height:100vh}
+header{padding:22px 20px 16px;background:linear-gradient(135deg,#fff4f8,#fde8f0);position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.brandrow{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:2px;font-size:23px;color:var(--deep)}.tag{font-size:10px;letter-spacing:1.5px;color:var(--muted);margin-top:3px}.mark{width:42px;height:42px;border-radius:15px;background:#f7d7e4;display:grid;place-items:center;font-size:22px}
+main{padding:18px 16px 24px}.view{display:none}.view.active{display:block}
+h1{font-size:27px;line-height:1.12;margin:8px 0;color:var(--deep)}h2{font-size:19px;margin:0 0 12px;color:var(--deep)}h3{font-size:15px;margin:0 0 5px}p{line-height:1.5}.muted{color:var(--muted);font-size:13px}.eyebrow{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--pink);font-weight:800}
+.hero{background:linear-gradient(135deg,#f8dce7,#fceef3);padding:23px;border-radius:24px;box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden;position:relative}.hero p{max-width:440px;color:#765565;margin:8px 0 16px}.hero .flower{position:absolute;right:12px;bottom:-23px;font-size:100px;opacity:.22}
+.btn{border:0;border-radius:14px;background:var(--pink);color:white;padding:12px 16px;font-weight:750;box-shadow:0 5px 12px rgba(217,93,140,.16)}.btn.secondary{background:#f7e3eb;color:var(--deep);box-shadow:none}.btn.ghost{background:white;color:var(--deep);border:1px solid var(--line);box-shadow:none}.btn.small{padding:8px 11px;font-size:12px;border-radius:11px}.btn:active{transform:scale(.98)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow);margin-bottom:12px}.stat{font-size:25px;font-weight:850;color:var(--deep);margin:4px 0}.statlabel{font-size:11px;color:var(--muted)}.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 11px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.rowstart{display:flex;align-items:center;gap:11px}.pill{display:inline-block;background:#fff0f5;color:var(--deep);padding:5px 9px;border-radius:30px;font-size:10px;font-weight:750}
+.exercise{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #f6eaf0}.exercise:last-child{border:0}.emoji{width:46px;height:46px;display:grid;place-items:center;background:#fff0f5;border-radius:14px;font-size:23px;flex-shrink:0}.exercise .meta{flex:1}.exercise p{margin:3px 0 0;font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:7px;overflow:auto;padding:3px 0 12px}.tab{border:1px solid var(--line);border-radius:30px;background:#fff;color:var(--deep);padding:8px 12px;font-size:12px;white-space:nowrap}.tab.selected{background:var(--pink);color:white;border-color:var(--pink)}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fffafd;color:var(--ink);outline:none;margin:5px 0 12px}input:focus,select:focus,textarea:focus{border-color:var(--pink)}label{font-size:12px;font-weight:700;color:var(--deep)}
+.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.progressbar{height:9px;background:#f7e7ee;border-radius:20px;overflow:hidden}.progressbar span{display:block;height:100%;background:var(--pink);border-radius:20px;width:0}
+.checkrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f6eaf0}.checkrow input{width:18px;height:18px;margin:0;accent-color:var(--pink)}.checkrow.done span{text-decoration:line-through;color:#a9959e}
+nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));}
+.navinner{width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.navbtn{border:0;background:transparent;color:#9b8490;padding:7px 2px;border-radius:12px;font-size:10px;font-weight:700}.navbtn b{display:block;font-size:19px;margin-bottom:3px}.navbtn.active{color:var(--pink);background:#fff1f6}
+.timer{font-size:42px;font-weight:900;text-align:center;color:var(--deep);padding:8px}.notice{font-size:11px;color:var(--muted);line-height:1.45}.empty{text-align:center;padding:20px;color:var(--muted)}
+footer{text-align:center;padding:20px;color:#b39aa5;font-size:10px;letter-spacing:1px}
+@media(min-width:650px){main{padding:24px}.hero{padding:30px}.grid{gap:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brandrow"><div><div class="brand">GLUTE LAB</div><div class="tag">TRAIN · TRACK · GROW</div></div><div class="mark">♡</div></div></header>
+<main>
+<section id="home" class="view active">
+ <div class="hero"><div class="eyebrow">YOUR GROWTH ERA STARTS HERE</div><h1>Show up for<br>yourself. ♡</h1><p>Build strength, track your progress and make every rep count. Your journey, your pace.</p><button class="btn" onclick="showView('workouts')">Explore workouts →</button><div class="flower">✿</div></div>
+ <div class="grid">
+  <div class="card"><div class="stat" id="homeWorkouts">0</div><div class="statlabel">WORKOUTS LOGGED</div></div>
+  <div class="card"><div class="stat" id="homeStreak">0</div><div class="statlabel">SESSIONS THIS WEEK</div></div>
+ </div>
+ <div class="sectionhead"><h2>Pick up where you left off</h2><span class="pill">START HERE</span></div>
+ <div class="card"><div class="row"><div><h3>Glute foundations</h3><div class="muted">Beginner · 4 exercises · 20–30 min</div></div><span style="font-size:28px">🍑</span></div><p class="muted">Learn the basics with controlled, bodyweight-friendly movements.</p><button class="btn secondary small" onclick="startWorkout('foundations')">Open workout</button></div>
+ <div class="sectionhead"><h2>Quick tools</h2></div>
+ <div class="grid"><button class="card" onclick="showView('tracker')" style="text-align:left;border:1px solid var(--line)">☑️ <b>Workout tracker</b><div class="muted">Log today's session</div></button><button class="card" onclick="showView('progress')" style="text-align:left;border:1px solid var(--line)">📈 <b>Progress log</b><div class="muted">Measurements & weight</div></button></div>
+</section>
+
+<section id="workouts" class="view">
+ <div class="eyebrow">MOVE WITH PURPOSE</div><h1>Workout library</h1><p class="muted">Choose a level and explore your next session.</p>
+ <div class="tabs" id="levelTabs"><button class="tab selected" data-level="All">All levels</button><button class="tab" data-level="Beginner">Beginner</button><button class="tab" data-level="Intermediate">Intermediate</button><button class="tab" data-level="Advanced">Advanced</button></div>
+ <div id="workoutList"></div>
+ <div class="card"><h3>⏱ Rest timer</h3><div class="timer" id="timerDisplay">01:30</div><div class="row"><button class="btn secondary small" onclick="setTimer(60)">60 sec</button><button class="btn secondary small" onclick="setTimer(90)">90 sec</button><button class="btn secondary small" onclick="setTimer(120)">2 min</button></div><div class="row" style="margin-top:10px"><button class="btn" id="timerStart" onclick="toggleTimer()">Start</button><button class="btn ghost" onclick="resetTimer()">Reset</button></div></div>
+</section>
+
+<section id="tracker" class="view">
+ <div class="eyebrow">ONE REP AT A TIME</div><h1>Workout tracker</h1><p class="muted">Select a routine, check off exercises and save your session.</p>
+ <label for="routineSelect">Choose workout</label><select id="routineSelect" onchange="renderTracker()"></select>
+ <div class="card"><div class="row"><h2 id="trackerTitle">Your session</h2><span class="pill" id="trackerCount">0/0 done</span></div><div class="progressbar"><span id="trackerBar"></span></div><div id="trackerExercises" style="margin-top:8px"></div><button class="btn" style="width:100%;margin-top:14px" onclick="completeWorkout()">Save completed workout</button></div>
+ <p class="notice">Move with control and choose a variation that feels appropriate for your current ability. Stop if you feel pain, dizziness or unusual discomfort.</p>
+</section>
+
+<section id="progress" class="view">
+ <div class="eyebrow">NOTICE YOUR PROGRESS</div><h1>Progress journal</h1><p class="muted">Your body is more than a number. Track only what feels useful to you.</p>
+ <div class="card"><h2>Log an entry</h2>
+  <label for="logDate">Date</label><input type="date" id="logDate">
+  <div class="fieldgrid"><div><label for="weight">Weight (optional)</label><input id="weight" type="number" min="0" step=".1" placeholder="e.g. 145"></div><div><label for="hip">Hip measurement (in)</label><input id="hip" type="number" min="0" step=".1" placeholder="Optional"></div><div><label for="waist">Waist measurement (in)</label><input id="waist" type="number" min="0" step=".1" placeholder="Optional"></div><div><label for="glute">Glute measurement (in)</label><input id="glute" type="number" min="0" step=".1" placeholder="Optional"></div></div>
+  <label for="note">How are you feeling?</label><textarea id="note" rows="3" placeholder="Energy, strength, wins, or anything you want to remember..."></textarea>
+  <button class="btn" style="width:100%" onclick="saveProgress()">Save entry</button>
+ </div><h2>Previous entries</h2><div id="progressEntries"></div>
+</section>
+
+<section id="nutrition" class="view">
+ <div class="eyebrow">FUEL YOUR DAY</div><h1>Nutrition notes</h1><p class="muted">A simple place to keep track of meals and protein. No judgment, just awareness.</p>
+ <div class="card"><h2>Daily protein log</h2><label for="proteinGoal">Your daily protein goal (g)</label><input id="proteinGoal" type="number" min="1" value="100"><div class="row"><div class="stat"><span id="proteinTotal">0</span><small style="font-size:13px"> g</small></div><span class="pill" id="proteinProgress">0% of goal</span></div><div class="progressbar"><span id="proteinBar"></span></div><div style="margin-top:14px"><label for="foodName">Food / meal</label><input id="foodName" placeholder="e.g. Greek yogurt"><label for="proteinAmount">Protein (g)</label><input id="proteinAmount" type="number" min="0" step=".1" placeholder="e.g. 17"><button class="btn" style="width:100%" onclick="addProtein()">Add to today's log</button></div></div>
+ <h2>Today's food log</h2><div id="foodEntries"></div><p class="notice">Protein needs vary by person. This tracker is a personal logging tool, not a prescribed nutrition plan.</p>
+</section>
+<footer>GLUTE LAB · BUILT FOR YOUR GROWTH ERA ♡</footer>
+</main>
+</div>
+<nav><div class="navinner">
+<button class="navbtn active" data-view="home" onclick="showView('home')"><b>⌂</b>Home</button>
+<button class="navbtn" data-view="workouts" onclick="showView('workouts')"><b>♡</b>Workouts</button>
+<button class="navbtn" data-view="tracker" onclick="showView('tracker')"><b>☑</b>Tracker</button>
+<button class="navbtn" data-view="progress" onclick="showView('progress')"><b>↗</b>Progress</button>
+<button class="navbtn" data-view="nutrition" onclick="showView('nutrition')"><b>✿</b>Nutrition</button>
+</div></nav>
+<script>
+const routines = [
+ {id:'foundations',name:'Glute foundations',level:'Beginner',time:'20–30 min',desc:'A gentle introduction to glute-focused movement.',items:[['Glute bridges','2 sets · 12 reps','Squeeze at the top without arching your lower back.'],['Bodyweight squats','2 sets · 10 reps','Sit your hips back and keep your feet grounded.'],['Clamshells','2 sets · 12 each side','Keep your hips stacked and move slowly.'],['Quadruped kickbacks','2 sets · 10 each side','Brace your core and avoid twisting your hips.']]},
+ {id:'strength',name:'Glute strength',level:'Intermediate',time:'30–40 min',desc:'Build strength with controlled resistance.',items:[['Hip thrusts','3 sets · 10 reps','Keep ribs down and pause briefly at the top.'],['Romanian deadlifts','3 sets · 10 reps','Hinge at your hips with a neutral spine.'],['Reverse lunges','3 sets · 8 each side','Step back steadily and use a comfortable range.'],['Banded lateral walks','2 sets · 12 each way','Keep gentle tension in the band.']]},
+ {id:'power',name:'Glute power',level:'Advanced',time:'35–45 min',desc:'A more challenging session for experienced lifters.',items:[['Barbell hip thrusts','4 sets · 8 reps','Use a load you can control through every rep.'],['Bulgarian split squats','3 sets · 8 each side','Use support if needed and keep balance steady.'],['Single-leg Romanian deadlifts','3 sets · 8 each side','Move slowly and keep hips level.'],['Cable kickbacks','3 sets · 12 each side','Avoid swinging; control the return.']]},
+ {id:'bands',name:'No-equipment glutes',level:'Beginner',time:'15–20 min',desc:'A short routine for home or travel.',items:[['Glute bridges','3 sets · 12 reps','Press through your feet and squeeze gently.'],['Fire hydrants','2 sets · 10 each side','Keep your torso still.'],['Donkey kicks','2 sets · 12 each side','Move from the hip without arching.'],['Standing kickbacks','2 sets · 12 each side','Hold a wall for balance if needed.']]}
+];
+let selectedLevel='All',timerSeconds=90,timerInterval=null;
+const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem('glutelab_'+k))??fallback}catch(e){return fallback}};
+const write=(k,v)=>localStorage.setItem('glutelab_'+k,JSON.stringify(v));
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='tracker')renderTracker();if(id==='progress')renderProgress();if(id==='nutrition')renderNutrition();window.scrollTo({top:0,behavior:'smooth'})}
+function renderWorkouts(){const box=document.getElementById('workoutList');box.innerHTML='';routines.filter(r=>selectedLevel==='All'||r.level===selectedLevel).forEach(r=>{const el=document.createElement('div');el.className='card';el.innerHTML=`<div class="row"><span class="pill">${r.level}</span><span class="muted">${r.time}</span></div><h2 style="margin-top:10px">${r.name}</h2><p class="muted">${r.desc}</p><div class="muted">${r.items.length} exercises</div><button class="btn secondary small" style="margin-top:12px" onclick="startWorkout('${r.id}')">View routine →</button>`;box.appendChild(el)})}
+document.getElementById('levelTabs').addEventListener('click',e=>{if(e.target.dataset.level){selectedLevel=e.target.dataset.level;document.querySelectorAll('#levelTabs .tab').forEach(b=>b.classList.toggle('selected',b===e.target));renderWorkouts()}});
+function startWorkout(id){document.getElementById('routineSelect').value=id;showView('tracker');renderTracker()}
+function renderTracker(){const id=document.getElementById('routineSelect').value||'foundations',r=routines.find(x=>x.id===id)||routines[0];document.getElementById('trackerTitle').textContent=r.name;let state=read('checks',{});let checks=state[id]||[];const wrap=document.getElementById('trackerExercises');wrap.innerHTML='';r.items.forEach((it,i)=>{const row=document.createElement('label');row.className='checkrow'+(checks[i]?' done':'');row.innerHTML=`<input type="checkbox" ${checks[i]?'checked':''}><span style="flex:1"><b>${it[0]}</b><div class="muted">${it[1]} · ${it[2]}</div></span>`;row.querySelector('input').addEventListener('change',e=>{let s=read('checks',{});s[id]=s[id]||[];s[id][i]=e.target.checked;write('checks',s);renderTracker()});wrap.appendChild(row)});const count=checks.filter(Boolean).length;document.getElementById('trackerCount').textContent=`${count}/${r.items.length} done`;document.getElementById('trackerBar').style.width=(count/r.items.length*100)+'%'}
+function completeWorkout(){const id=document.getElementById('routineSelect').value,r=routines.find(x=>x.id===id),checks=read('checks',{})[id]||[];if(checks.filter(Boolean).length!==r.items.length){alert('Finish checking off all exercises before saving your session.');return}let logs=read('workouts',[]);logs.unshift({date:new Date().toISOString().slice(0,10),name:r.name});write('workouts',logs);alert('Workout saved. Great job showing up for yourself! ♡');updateHome()}
+function updateHome(){let logs=read('workouts',[]);document.getElementById('homeWorkouts').textContent=logs.length;const week=logs.filter(x=>(Date.now()-new Date(x.date+'T00:00:00').getTime())<7*86400000).length;document.getElementById('homeStreak').textContent=week}
+function setTimer(s){timerSeconds=s;updateTimer()}
+function updateTimer(){let m=String(Math.floor(timerSeconds/60)).padStart(2,'0'),s=String(timerSeconds%60).padStart(2,'0');document.getElementById('timerDisplay').textContent=m+':'+s}
+function toggleTimer(){const b=document.getElementById('timerStart');if(timerInterval){clearInterval(timerInterval);timerInterval=null;b.textContent='Resume';return}b.textContent='Pause';timerInterval=setInterval(()=>{timerSeconds--;updateTimer();if(timerSeconds<=0){clearInterval(timerInterval);timerInterval=null;b.textContent='Start';if(navigator.vibrate)navigator.vibrate([200,100,200]);alert('Rest time is over! ♡')}},1000)}
+function resetTimer(){if(timerInterval)clearInterval(timerInterval);timerInterval=null;timerSeconds=90;updateTimer();document.getElementById('timerStart').textContent='Start'}
+function saveProgress(){const entry={date:document.getElementById('logDate').value||new Date().toISOString().slice(0,10),weight:document.getElementById('weight').value,hip:document.getElementById('hip').value,waist:document.getElementById('waist').value,glute:document.getElementById('glute').value,note:document.getElementById('note').value};if(!entry.weight&&!entry.hip&&!entry.waist&&!entry.glute&&!entry.note){alert('Add at least one detail before saving.');return}let a=read('progress',[]);a.unshift(entry);write('progress',a);['weight','hip','waist','glute','note'].forEach(id=>document.getElementById(id).value='');renderProgress();alert('Your entry has been saved ♡')}
+function renderProgress(){const box=document.getElementById('progressEntries'),a=read('progress',[]);box.innerHTML='';if(!a.length){box.innerHTML='<div class="card empty">Your progress entries will appear here. ♡</div>';return}a.forEach((e,i)=>{const d=document.createElement('div');d.className='card';let details=[e.weight&&`Weight: ${e.weight} lb`,e.hip&&`Hips: ${e.hip} in`,e.waist&&`Waist: ${e.waist} in`,e.glute&&`Glutes: ${e.glute} in`].filter(Boolean).join(' · ');d.innerHTML=`<div class="row"><b>${e.date}</b><button class="btn ghost small" onclick="deleteProgress(${i})">Delete</button></div><p class="muted">${details||'Journal note'}</p>${e.note?`<p>${escapeHtml(e.note)}</p>`:''}`;box.appendChild(d)})}
+function deleteProgress(i){let a=read('progress',[]);a.splice(i,1);write('progress',a);renderProgress()}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function addProtein(){const name=document.getElementById('foodName').value.trim(),amount=Number(document.getElementById('proteinAmount').value);if(!name||!Number.isFinite(amount)||amount<=0){alert('Enter a food and a protein amount greater than zero.');return}let a=read('food',{}),day=new Date().toISOString().slice(0,10);a[day]=a[day]||[];a[day].push({name,amount});write('food',a);document.getElementById('foodName').value='';document.getElementById('proteinAmount').value='';renderNutrition()}
+function renderNutrition(){let a=read('food',{}),day=new Date().toISOString().slice(0,10),items=a[day]||[],total=items.reduce((s,x)=>s+x.amount,0),goal=Number(document.getElementById('proteinGoal').value)||100;document.getElementById('proteinTotal').textContent=total.toFixed(1).replace(/\.0$/,'');document.getElementById('proteinProgress').textContent=Math.round(total/goal*100)+'% of goal';document.getElementById('proteinBar').style.width=Math.min(100,total/goal*100)+'%';const box=document.getElementById('foodEntries');box.innerHTML='';if(!items.length){box.innerHTML='<div class="card empty">No food entries yet.</div>';return}items.forEach((x,i)=>{const d=document.createElement('div');d.className='card row';d.innerHTML=`<span><b>${escapeHtml(x.name)}</b><div class="muted">${x.amount} g protein</div></span><button class="btn ghost small">Remove</button>`;d.querySelector('button').onclick=()=>{items.splice(i,1);a[day]=items;write('food',a);renderNutrition()};box.appendChild(d)})}
+document.getElementById('proteinGoal').addEventListener('change',renderNutrition);
+const sel=document.getElementById('routineSelect');routines.forEach(r=>{let o=document.createElement('option');o.value=r.id;o.textContent=r.name;sel.appendChild(o)});document.getElementById('logDate').value=new Date().toISOString().slice(0,10);
+renderWorkouts();renderTracker();renderProgress();renderNutrition();updateHome();updateTimer();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
