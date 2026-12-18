@@ -28,7 +28,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);borde
 .checkrow{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f6eaf0}.checkrow input{width:18px;height:18px;margin:0;accent-color:var(--pink)}.checkrow.done span{text-decoration:line-through;color:#a9959e}
 nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:10;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));}
 .navinner{width:min(760px,100%);display:grid;grid-template-columns:repeat(5,1fr);gap:3px}.navbtn{border:0;background:transparent;color:#9b8490;padding:7px 2px;border-radius:12px;font-size:10px;font-weight:700}.navbtn b{display:block;font-size:19px;margin-bottom:3px}.navbtn.active{color:var(--pink);background:#fff1f6}
-.timer{font-size:42px;font-weight:900;text-align:center;color:var(--deep);padding:8px}.notice{font-size:11px;color:var(--muted);line-height:1.45}.empty{text-align:center;padding:20px;color:var(--muted)}
+.timer{font-size:42px;font-weight:900;text-align:center;color:var(--deep);padding:8px}.notice{font-size:11px;color:var(--muted);line-height:1.45}.demo-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px;margin:9px 0;display:flex;gap:11px;align-items:center}.demo-icon{width:44px;height:44px;border-radius:13px;background:#fff0f5;display:grid;place-items:center;font-size:22px;flex-shrink:0}.demo-copy{flex:1;min-width:0}.demo-copy p{margin:3px 0 0}.demo-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.demo-actions a{text-decoration:none}.demo-note{background:#fff4f8;border:1px solid var(--line);padding:11px;border-radius:13px;color:var(--muted);font-size:11px;line-height:1.45}.empty{text-align:center;padding:20px;color:var(--muted)}
 footer{text-align:center;padding:20px;color:#b39aa5;font-size:10px;letter-spacing:1px}
 @media(min-width:650px){main{padding:24px}.hero{padding:30px}.grid{gap:15px}}
 </style>
@@ -53,7 +53,12 @@ footer{text-align:center;padding:20px;color:#b39aa5;font-size:10px;letter-spacin
  <div class="eyebrow">MOVE WITH PURPOSE</div><h1>Workout library</h1><p class="muted">Choose a level and explore your next session.</p>
  <div class="tabs" id="levelTabs"><button class="tab selected" data-level="All">All levels</button><button class="tab" data-level="Beginner">Beginner</button><button class="tab" data-level="Intermediate">Intermediate</button><button class="tab" data-level="Advanced">Advanced</button></div>
  <div id="workoutList"></div>
- <div class="card"><h3>⏱ Rest timer</h3><div class="timer" id="timerDisplay">01:30</div><div class="row"><button class="btn secondary small" onclick="setTimer(60)">60 sec</button><button class="btn secondary small" onclick="setTimer(90)">90 sec</button><button class="btn secondary small" onclick="setTimer(120)">2 min</button></div><div class="row" style="margin-top:10px"><button class="btn" id="timerStart" onclick="toggleTimer()">Start</button><button class="btn ghost" onclick="resetTimer()">Reset</button></div></div>
+ <div class="sectionhead"><h2>Exercise video demos</h2><span class="pill">FREE VIDEOS</span></div>
+ <p class="muted">Choose gym or at-home moves, then open a free YouTube demonstration for that exercise.</p>
+ <div class="tabs" id="demoTabs"><button class="tab selected" data-kind="home">At home</button><button class="tab" data-kind="gym">Gym</button></div>
+ <div id="demoList"></div>
+ <div class="demo-note">Video demos open YouTube search results so you can choose a clear tutorial. GLUTE LAB does not host or own these videos. Use a variation and range of motion that feel comfortable, and stop if you feel pain.</div>
+ <div class="card" style="margin-top:16px"><h3>⏱ Rest timer</h3><div class="timer" id="timerDisplay">01:30</div><div class="row"><button class="btn secondary small" onclick="setTimer(60)">60 sec</button><button class="btn secondary small" onclick="setTimer(90)">90 sec</button><button class="btn secondary small" onclick="setTimer(120)">2 min</button></div><div class="row" style="margin-top:10px"><button class="btn" id="timerStart" onclick="toggleTimer()">Start</button><button class="btn ghost" onclick="resetTimer()">Reset</button></div></div>
 </section>
 
 <section id="tracker" class="view">
@@ -95,6 +100,29 @@ const routines = [
  {id:'power',name:'Glute power',level:'Advanced',time:'35–45 min',desc:'A more challenging session for experienced lifters.',items:[['Barbell hip thrusts','4 sets · 8 reps','Use a load you can control through every rep.'],['Bulgarian split squats','3 sets · 8 each side','Use support if needed and keep balance steady.'],['Single-leg Romanian deadlifts','3 sets · 8 each side','Move slowly and keep hips level.'],['Cable kickbacks','3 sets · 12 each side','Avoid swinging; control the return.']]},
  {id:'bands',name:'No-equipment glutes',level:'Beginner',time:'15–20 min',desc:'A short routine for home or travel.',items:[['Glute bridges','3 sets · 12 reps','Press through your feet and squeeze gently.'],['Fire hydrants','2 sets · 10 each side','Keep your torso still.'],['Donkey kicks','2 sets · 12 each side','Move from the hip without arching.'],['Standing kickbacks','2 sets · 12 each side','Hold a wall for balance if needed.']]}
 ];
+const demos = {
+ home:[
+  ['Glute bridges','No equipment · Beginner','Lift hips by squeezing glutes; keep ribs relaxed.','🧘'],
+  ['Donkey kicks','No equipment · Beginner','Keep your hips steady and avoid arching your lower back.','🍑'],
+  ['Fire hydrants','No equipment · Beginner','Move one knee out to the side while keeping your trunk steady.','✨'],
+  ['Bodyweight squats','No equipment · Beginner','Sit hips back and keep feet planted.','🏡'],
+  ['Frog pumps','No equipment · Beginner','Bring soles of feet together and use a comfortable range.','💗'],
+  ['Side-lying clamshells','No equipment or mini-band · Beginner','Keep hips stacked as the top knee opens.','🌸'],
+  ['Reverse lunges','No equipment · Beginner','Step back with control; hold a wall for balance if needed.','🦵']
+ ],
+ gym:[
+  ['Hip thrusts','Bench + barbell or dumbbell','Keep ribs down and pause at the top without overextending.','🏋️'],
+  ['Romanian deadlifts','Dumbbells or barbell','Hinge at the hips with a soft knee bend and neutral spine.','💪'],
+  ['Cable glute kickbacks','Cable machine + ankle strap','Move slowly and avoid swinging your torso.','🍑'],
+  ['Bulgarian split squats','Bench + optional dumbbells','Use support for balance and a comfortable depth.','🔥'],
+  ['Leg press glute emphasis','Leg press machine','Use a controlled range; do not lock knees.','🏋️'],
+  ['Hip abduction machine','Hip abduction machine','Move smoothly without bouncing or forcing range.','✨'],
+  ['Banded lateral walks','Mini resistance band','Keep slight knee bend and steady band tension.','🌸']
+ ]
+};
+let selectedDemo='home';
+function renderDemos(){const box=document.getElementById('demoList');if(!box)return;box.innerHTML='';demos[selectedDemo].forEach(([name,equipment,tip,emoji])=>{const card=document.createElement('div');card.className='demo-card';const q=encodeURIComponent(name+' exercise proper form tutorial');const url='https://www.youtube.com/results?search_query='+q;card.innerHTML=`<div class="demo-icon">${emoji}</div><div class="demo-copy"><b>${name}</b><p class="muted">${equipment}</p><p class="muted">${tip}</p><div class="demo-actions"><a class="btn small" href="${url}" target="_blank" rel="noopener">▶ Watch video demos</a></div></div>`;box.appendChild(card)})}
+document.getElementById('demoTabs').addEventListener('click',e=>{if(e.target.dataset.kind){selectedDemo=e.target.dataset.kind;document.querySelectorAll('#demoTabs .tab').forEach(b=>b.classList.toggle('selected',b===e.target));renderDemos()}});
 let selectedLevel='All',timerSeconds=90,timerInterval=null;
 const read=(k,fallback)=>{try{return JSON.parse(localStorage.getItem('glutelab_'+k))??fallback}catch(e){return fallback}};
 const write=(k,v)=>localStorage.setItem('glutelab_'+k,JSON.stringify(v));
@@ -117,7 +145,7 @@ function addProtein(){const name=document.getElementById('foodName').value.trim(
 function renderNutrition(){let a=read('food',{}),day=new Date().toISOString().slice(0,10),items=a[day]||[],total=items.reduce((s,x)=>s+x.amount,0),goal=Number(document.getElementById('proteinGoal').value)||100;document.getElementById('proteinTotal').textContent=total.toFixed(1).replace(/\.0$/,'');document.getElementById('proteinProgress').textContent=Math.round(total/goal*100)+'% of goal';document.getElementById('proteinBar').style.width=Math.min(100,total/goal*100)+'%';const box=document.getElementById('foodEntries');box.innerHTML='';if(!items.length){box.innerHTML='<div class="card empty">No food entries yet.</div>';return}items.forEach((x,i)=>{const d=document.createElement('div');d.className='card row';d.innerHTML=`<span><b>${escapeHtml(x.name)}</b><div class="muted">${x.amount} g protein</div></span><button class="btn ghost small">Remove</button>`;d.querySelector('button').onclick=()=>{items.splice(i,1);a[day]=items;write('food',a);renderNutrition()};box.appendChild(d)})}
 document.getElementById('proteinGoal').addEventListener('change',renderNutrition);
 const sel=document.getElementById('routineSelect');routines.forEach(r=>{let o=document.createElement('option');o.value=r.id;o.textContent=r.name;sel.appendChild(o)});document.getElementById('logDate').value=new Date().toISOString().slice(0,10);
-renderWorkouts();renderTracker();renderProgress();renderNutrition();updateHome();updateTimer();
+renderWorkouts();renderDemos();renderTracker();renderProgress();renderNutrition();updateHome();updateTimer();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>

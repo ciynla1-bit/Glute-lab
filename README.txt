@@ -34,3 +34,9 @@
 - The nutrition feature is a simple personal log, not medical or individualized nutrition advice.
 - The workouts are general examples. Adjust to your ability, use safe technique, and stop if you feel pain.
 - GitHub Pages is free for public repositories under GitHub's current free offering. GitHub may change its terms.
+
+UPDATE: EXERCISE VIDEO DEMOS
+The Workout Library now includes At-home and Gym exercise demo sections.
+Each “Watch video demos” link opens a YouTube search for that exercise so
+visitors can choose a free tutorial. These are links to YouTube, not videos
+hosted by GLUTE LAB.
